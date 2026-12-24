@@ -12,13 +12,13 @@ final class Scrubber
 {
     private const PATTERNS = [
         // user:password@ in an address, then the query string and the fragment
-        '~(://)[^\s/@]{1,500}@~' => '$1',
-        '~(https?://[^\s?#"\']{1,2000})[?#][^\s"\']*~i' => '$1?[hidden]',
+        '~(://)[^\s/@]++@~' => '$1',
+        '~https?://[^\s?#"\']++(?![?#])(*SKIP)(*FAIL)|(https?://[^\s?#"\']++)[^\s"\']++~i' => '$1?[hidden]',
         '~\b(Bearer|Basic)\s{1,20}[\w.+/=-]+~i' => '$1 [hidden]',
-        // a name, a separator and a value: escaped JSON, quoted (also when the
-        // closing quote is missing), or a plain word
+        // a name, a separator and a value: in escaped quotes, in quotes, or a
+        // plain word; what cannot be read for certain is hidden to the end
         '~((?:password|passwd|secret|token|api[_-]?key|authorization)[\w-]{0,64}(?:\\\\*["\']?\s{0,20}(?:=>|[=:])\s{0,20}|\s{1,20}(?=["\'])))'
-            .'(?:\\\\+["\'].*?(?:\\\\+["\']|$)|"(?:[^"\\\\]|\\\\.)*+(?:"|\\\\?$)|\'(?:[^\'\\\\]|\\\\.|\'\\\\\'\')*+(?:\'|\\\\?$)|[^\s"\'&]+)~is' => '$1[hidden]',
+            .'(?:(?<slashes>\\\\++)["\'][^"\'\\\\]*+\k<slashes>["\']|\\\\+["\'].*|"[^"\\\\]*+"(?!\\\\)|\'[^\'\\\\]*+\'(?!\\\\)|["\'].*|[^\s"\'&]+)~is' => '$1[hidden]',
         '~(gh[a-z]_|github_pat_|nyon_sk_|nyon_mon_|whsec_|sk_live_|sk_test_)\w+~' => '$1[hidden]',
         // values databases quote in errors, including a part of the statement
         '~(Duplicate entry )\'.*?(?:\'(?= for key)|$)~s' => '$1[hidden]',

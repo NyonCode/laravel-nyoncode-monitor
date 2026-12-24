@@ -7,7 +7,7 @@ use NyonCode\Monitor\Support\ExceptionRecord;
 use NyonCode\Monitor\Support\Scrubber;
 
 it('hides values in their usual forms', function (string $text) {
-    expect(Scrubber::clean($text, 1000))->not->toContain('tajne')->toContain('[hidden]');
+    expect(Scrubber::clean($text, 4000))->not->toContain('tajne')->toContain('[hidden]');
 })->with([
     '{"access_token":"tajne","a":1}',
     '{"client_secret": "tajne heslo s mezerou tajne"}',
@@ -25,6 +25,12 @@ it('hides values in their usual forms', function (string $text) {
     "--password='a'\\''tajne'",
     '{\"api_key\":\"tajne tajne\"}',
     'password=a,tajne',
+    '{\"password\":\"a\\\"tajne\",\"b\":1}',
+    '{\"password\":\"it\'s tajne\"}',
+    "password='abc\\' token='tajne'",
+    '{"password":"C:\\\\","token":"tajne"}',
+    'https://user:'.str_repeat('x', 700).'tajne@example.com password=x',
+    'https://example.com/'.str_repeat('a', 2500).'?key=tajne',
     'invalid input syntax for type json: "a "tajne" b" (Connection: pgsql)',
     'invalid input syntax for type json DETAIL:  Token "tajne" is invalid.',
     "x CONTEXT:  JSON data, line 1: {\"a\":tajne...\nnext",
@@ -35,6 +41,7 @@ it('hides values in their usual forms', function (string $text) {
 it('leaves ordinary text alone', function (string $text) {
     expect(Scrubber::clean($text, 1000))->toBe($text);
 })->with([
+    'See https://example.com/docs/page for help',
     'Undefined variable $order',
     'queue:work --queue=mails --tries=3',
     'The password is too short.',
