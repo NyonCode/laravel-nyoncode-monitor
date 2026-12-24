@@ -14,7 +14,7 @@ php artisan vendor:publish --tag=nyon-monitor::config
 | Volba | Výchozí | Význam |
 |---|---|---|
 | `key` | `NYON_MONITOR_KEY` | Klíč zdroje; prázdný balíček vypne |
-| `url` | `https://nyoncode.cz` | Server |
+| `url` | `NYON_MONITOR_URL` | Adresa serveru, jen `https://`; prázdná balíček vypne |
 | `enabled` | `true` | `NYON_MONITOR_ENABLED=false` balíček vypne |
 | `except_environments` | `testing` | Prostředí, která nikdy nic nehlásí |
 | `release` | `REVISION`, pak commit | Verze u výjimky |
@@ -45,7 +45,7 @@ Důvod řekne `php artisan nyon-monitor:test`.
 
 | Hláška | Co s tím |
 |---|---|
-| Monitoring is switched off | Nastav klíč, zkontroluj `except_environments`, spusť `config:clear` |
+| Monitoring is switched off | Hláška řekne, co chybí; po změně spusť `config:clear` |
 | The server answered 401 | Klíč byl vyměněn, nastav nový |
-| The server answered 403 | Zdroj je v administraci pozastavený |
+| The server answered 403 | Server hlášení tohoto zdroje nepřijímá |
 | Cannot write to … | Dej webovému serveru i plánovači právo zápisu do `storage/nyon-monitor` |

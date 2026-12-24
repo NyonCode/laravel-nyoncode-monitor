@@ -2,12 +2,12 @@
 
 return [
     /*
-    | The key of the source issued in the NyonCode admin (Monitoring → Weby
-    | a servery). Without a key the package does nothing at all.
+    | The address of your monitoring server (HTTPS) and the key it issued for
+    | this application. Without both the package does nothing at all.
     */
-    'key' => env('NYON_MONITOR_KEY'),
+    'url' => env('NYON_MONITOR_URL'),
 
-    'url' => env('NYON_MONITOR_URL', 'https://nyoncode.cz'),
+    'key' => env('NYON_MONITOR_KEY'),
 
     'enabled' => env('NYON_MONITOR_ENABLED', true),
 

@@ -12,6 +12,7 @@ it('hides values in their usual forms', function (string $text) {
     '{"access_token":"tajne","a":1}',
     '{"client_secret": "tajne heslo s mezerou tajne"}',
     'DB_PASSWORD=tajne',
+    "near `password` = 'tajne'",
     "'password' => 'tajne'",
     'mysqldump --password=tajne db',
     "import --api-token 'tajne'",

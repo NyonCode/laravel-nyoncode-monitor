@@ -22,7 +22,7 @@ final class TestCommand extends Command
 
     public function handle(Monitor $monitor, Sender $sender, Schedule $schedule, ScheduleWatcher $tasks, QueueWatcher $queues): int
     {
-        $this->components->twoColumnDetail('Server', Settings::string('url'));
+        $this->components->twoColumnDetail('Server', Settings::address() ?? 'missing or not https:// (NYON_MONITOR_URL)');
         $this->components->twoColumnDetail('Key', Settings::string('key') === '' ? 'missing (NYON_MONITOR_KEY)' : 'set');
 
         foreach ([...$tasks->definitions($schedule), ...$queues->definitions()] as $check) {

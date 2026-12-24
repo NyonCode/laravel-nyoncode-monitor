@@ -1,6 +1,6 @@
 {
     "name": "nyoncode/laravel-nyoncode-monitor",
-    "description": "Laravel client for NyonCode monitoring — reports exceptions, scheduled tasks, queues and workers without slowing requests down.",
+    "description": "Laravel client for a monitoring server of your choice — reports exceptions, scheduled tasks, queues and workers without slowing requests down.",
     "type": "library",
     "license": "MIT",
     "keywords": ["laravel", "monitoring", "exceptions", "heartbeat", "cron", "queue", "nyoncode"],

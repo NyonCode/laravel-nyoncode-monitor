@@ -14,7 +14,7 @@ php artisan vendor:publish --tag=nyon-monitor::config
 | Option | Default | Meaning |
 |---|---|---|
 | `key` | `NYON_MONITOR_KEY` | Key of the source; empty switches the package off |
-| `url` | `https://nyoncode.cz` | Server |
+| `url` | `NYON_MONITOR_URL` | Address of the server, `https://` only; empty switches the package off |
 | `enabled` | `true` | `NYON_MONITOR_ENABLED=false` switches it off |
 | `except_environments` | `testing` | Environments that never report |
 | `release` | `REVISION`, then the commit | Version shown with an exception |
@@ -45,7 +45,7 @@ When the server does not answer, records wait and the same batch is repeated unt
 
 | Message | What to do |
 |---|---|
-| Monitoring is switched off | Set the key, check `except_environments`, run `config:clear` |
+| Monitoring is switched off | The message says what is missing; after a change run `config:clear` |
 | The server answered 401 | The key was replaced; set the new one |
-| The server answered 403 | The source is paused in the administration |
+| The server answered 403 | The server does not accept reports of this source |
 | Cannot write to … | Give the web server and the scheduler write access to `storage/nyon-monitor` |

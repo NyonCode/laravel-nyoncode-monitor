@@ -36,8 +36,8 @@ class Sender
     {
         $this->error = null;
 
-        if (! Settings::active()) {
-            $this->error = 'Monitoring is switched off: no key, or an excluded environment.';
+        if (($reason = Settings::inactiveReason()) !== null) {
+            $this->error = 'Monitoring is switched off: '.$reason;
 
             return false;
         }
@@ -124,7 +124,7 @@ class Sender
                 ->timeout(Settings::int('timeout', 10))
                 ->withoutRedirecting()
                 // The clock of this server is compared by the time of sending.
-                ->post(rtrim(Settings::string('url'), '/').'/api/monitor/v1/batch', [...$batch, 'sent_at' => now()->toIso8601ZuluString('millisecond')]);
+                ->post(Settings::address().'/api/monitor/v1/batch', [...$batch, 'sent_at' => now()->toIso8601ZuluString('millisecond')]);
         } catch (ConnectionException $exception) {
             $this->error = 'The server cannot be reached: '.$exception->getMessage();
 

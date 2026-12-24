@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-`nyoncode/laravel-nyoncode-monitor` is the client half of NyonCode monitoring. The server half is in
+`nyoncode/laravel-nyoncode-monitor` is a monitoring client for any server; it must not depend on
+nyoncode.cz, `docs/04-protocol.md` is its public contract. The server half we run is in
 `../NyonCode.cz` (`app/Domain/Monitoring`, `routes/monitor.php`); **the protocol is described in
 `docs/MONITORING.md` there**. A change to it needs a change on both sides.
 

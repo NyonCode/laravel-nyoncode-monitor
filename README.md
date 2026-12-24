@@ -1,6 +1,6 @@
 # laravel-nyoncode-monitor
 
-Laravel client for NyonCode monitoring. It tells the server that your scheduled tasks, queues and
+Laravel client for a monitoring server of your choice. It tells the server that your scheduled tasks, queues and
 workers are alive, and sends the exceptions your application reports. When something goes silent or
 fails, the server notifies you.
 
@@ -20,7 +20,7 @@ fails, the server notifies you.
 - PHP 8.2+
 - Laravel 12 or 13
 - The Laravel scheduler running every minute
-- A key issued in the NyonCode admin (Monitoring → Weby a servery)
+- A monitoring server that speaks [the protocol](docs/04-protocol.md), and a key it issued
 
 ## Installation
 
@@ -29,7 +29,8 @@ composer require nyoncode/laravel-nyoncode-monitor
 ```
 
 ```ini
-NYON_MONITOR_KEY=nyon_mon_your_key
+NYON_MONITOR_URL=https://monitoring.example.com
+NYON_MONITOR_KEY=your_key
 ```
 
 ```bash
@@ -43,6 +44,7 @@ php artisan nyon-monitor:test
 | [Installation](docs/01-installation.md) | Key, verification, more servers |
 | [What is watched](docs/02-what-is-watched.md) | Schedule, queues, exceptions, your own checks |
 | [Configuration and privacy](docs/03-configuration.md) | Every option, what is sent and what is not, troubleshooting |
+| [Protocol](docs/04-protocol.md) | What a server has to accept |
 
 A Czech translation is in [`docs/cs/`](docs/cs/01-instalace.md).
 

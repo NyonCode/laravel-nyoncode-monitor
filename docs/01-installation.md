@@ -1,7 +1,7 @@
 ---
 title: Installation
 weight: 10
-description: Install nyoncode/laravel-nyoncode-monitor, set the key and verify that reports arrive.
+description: Install nyoncode/laravel-nyoncode-monitor, set the address and the key and verify that reports arrive.
 key: installation
 ---
 
@@ -21,15 +21,16 @@ key: installation
 composer require nyoncode/laravel-nyoncode-monitor
 ```
 
-## Set the key
+## Set the address and the key
 
-Create a source in the NyonCode administration under **Monitoring → Weby a servery**. Its key is shown only once.
+The package has no server of its own. Enter the address of a monitoring server that speaks [the protocol](04-protocol.md) and the key it issued for this application. The address has to start with `https://`.
 
 ```ini title=".env"
-NYON_MONITOR_KEY=nyon_mon_your_key
+NYON_MONITOR_URL=https://monitoring.example.com
+NYON_MONITOR_KEY=your_key
 ```
 
-Without a key the package does nothing, so leave it out on development machines.
+Without both the package does nothing, so leave them out on development machines.
 
 ## Verify it
 
@@ -37,7 +38,7 @@ Without a key the package does nothing, so leave it out on development machines.
 php artisan nyon-monitor:test --exception
 ```
 
-The command lists what is watched, sends a report and says whether the server accepted it. The test exception appears in the detail of the source under **Exceptions**.
+The command lists what is watched, sends a report and says whether the server accepted it. With `--exception` a test exception is sent too.
 
 ## More servers
 

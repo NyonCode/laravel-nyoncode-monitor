@@ -1,7 +1,7 @@
 ---
 title: Instalace
 weight: 10
-description: Instalace balíčku nyoncode/laravel-nyoncode-monitor, nastavení klíče a ověření, že hlášení dorazí.
+description: Instalace balíčku nyoncode/laravel-nyoncode-monitor, nastavení adresy a klíče a ověření, že hlášení dorazí.
 key: installation
 ---
 
@@ -21,15 +21,16 @@ key: installation
 composer require nyoncode/laravel-nyoncode-monitor
 ```
 
-## Nastavení klíče
+## Nastavení adresy a klíče
 
-V administraci NyonCode založ zdroj v **Monitoring → Weby a servery**. Jeho klíč se ukáže jen jednou.
+Balíček žádný vlastní server nemá. Zadej adresu monitorovacího serveru, který umí [protokol](04-protokol.md), a klíč, který pro tuto aplikaci vydal. Adresa musí začínat `https://`.
 
 ```ini title=".env"
-NYON_MONITOR_KEY=nyon_mon_tvuj_klic
+NYON_MONITOR_URL=https://monitoring.example.com
+NYON_MONITOR_KEY=tvuj_klic
 ```
 
-Bez klíče balíček nic nedělá, na vývojových počítačích ho proto nenastavuj.
+Bez obojího balíček nic nedělá, na vývojových počítačích je proto nenastavuj.
 
 ## Ověření
 
@@ -37,7 +38,7 @@ Bez klíče balíček nic nedělá, na vývojových počítačích ho proto nena
 php artisan nyon-monitor:test --exception
 ```
 
-Příkaz vypíše, co se sleduje, pošle hlášení a řekne, jestli ho server přijal. Zkušební výjimka se objeví v detailu zdroje v části **Exceptions**.
+Příkaz vypíše, co se sleduje, pošle hlášení a řekne, jestli ho server přijal. S `--exception` pošle i zkušební výjimku.
 
 ## Více serverů
 
