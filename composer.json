@@ -1,0 +1,58 @@
+{
+    "name": "nyoncode/laravel-nyoncode-monitor",
+    "description": "Laravel client for NyonCode monitoring — reports exceptions, scheduled tasks, queues and workers without slowing requests down.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "monitoring", "exceptions", "heartbeat", "cron", "queue", "nyoncode"],
+    "authors": [
+        {
+            "name": "NyonCode",
+            "email": "info@nyoncode.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "composer-runtime-api": "^2.0",
+        "laravel/framework": "^12.0|^13.0",
+        "nyoncode/laravel-package-toolkit": "^2.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.13",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "phpstan/phpstan": "^2.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "NyonCode\\Monitor\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "NyonCode\\Monitor\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "vendor/bin/phpstan analyse -c phpstan.neon.dist --memory-limit=1G",
+        "test": "vendor/bin/pest",
+        "format": "vendor/bin/pint"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "NyonCode\\Monitor\\Providers\\MonitorServiceProvider"
+            ],
+            "aliases": {
+                "Monitor": "NyonCode\\Monitor\\Facades\\Monitor"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
