@@ -19,6 +19,16 @@ it('hides values in their usual forms', function (string $text) {
     'ERROR: null value DETAIL: Failing row contains (1, tajne (x), null).',
     'invalid input syntax for type uuid: "tajne"',
     "Incorrect integer value: 'tajne's' for column 'age' at row 1",
+    '{"token":"tajne (truncated...)',
+    "password='tajne",
+    '{"password":"a\"tajne"}',
+    "--password='a'\\''tajne'",
+    '{\"api_key\":\"tajne tajne\"}',
+    'password=a,tajne',
+    'invalid input syntax for type json: "a "tajne" b" (Connection: pgsql)',
+    'invalid input syntax for type json DETAIL:  Token "tajne" is invalid.',
+    "x CONTEXT:  JSON data, line 1: {\"a\":tajne...\nnext",
+    "Duplicate entry 'tajne",
     "right syntax to use near 'tajne' where x = 'tajne'' at line 1",
 ]);
 
@@ -36,4 +46,20 @@ it('removes SQL bindings even from an exception that copied the message', functi
     $wrapper = new RuntimeException('Import failed: '.$query->getMessage(), 0, $query);
 
     expect(ExceptionRecord::message($wrapper))->not->toContain('tajne')->toContain('Import failed: gone away', 'name = ?');
+});
+
+it('stays fast on long and hostile texts', function (string $unit) {
+    $start = hrtime(true);
+    $text = Scrubber::clean(str_repeat($unit, intdiv(2_000_000, strlen($unit))), 4000);
+
+    expect(mb_strlen($text))->toBeLessThanOrEqual(4000)
+        ->and((hrtime(true) - $start) / 1e6)->toBeLessThan(300);
+})->with(['a', '-', 'password', 'password ', 'token\\', "token='\\''", '://a', 'http://', 'Key (', 'a@a.', "Duplicate entry '", 'DETAIL: Token "', 'invalid input syntax for ']);
+
+it('does not leave half of a secret at the cut', function () {
+    $text = str_repeat('password=x ', 3).str_repeat('x', 10).' https://user:tajne-heslo@example.com';
+
+    for ($limit = 5; $limit < 30; $limit++) {
+        expect(Scrubber::clean($text, $limit))->not->toContain('taj');
+    }
 });
