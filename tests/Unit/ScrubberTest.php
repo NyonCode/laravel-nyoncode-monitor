@@ -25,6 +25,11 @@ it('hides values in their usual forms', function (string $text) {
     "--password='a'\\''tajne'",
     '{\"api_key\":\"tajne tajne\"}',
     'password=a,tajne',
+    "password = 'it''s tajne'",
+    "--password='a'\"tajne\"",
+    "--password=a'tajne tajne'",
+    "--password='a'tajne",
+    '{\"password\":\"it'."\\'".'s tajne\"}',
     '{\"password\":\"a\\\"tajne\",\"b\":1}',
     '{\"password\":\"it\'s tajne\"}',
     "password='abc\\' token='tajne'",
@@ -69,4 +74,10 @@ it('does not leave half of a secret at the cut', function () {
     for ($limit = 5; $limit < 30; $limit++) {
         expect(Scrubber::clean($text, $limit))->not->toContain('taj');
     }
+});
+
+it('keeps what follows a clearly ended secret', function () {
+    expect(Scrubber::clean('{"token":"tajne","order":12}', 1000))->toBe('{"token":[hidden],"order":12}')
+        ->and(Scrubber::clean('{\"token\":\"tajne\",\"order\":12}', 1000))->toBe('{\"token\":[hidden],\"order\":12}')
+        ->and(Scrubber::clean("login password='tajne' failed for order 12", 1000))->toBe('login password=[hidden] failed for order 12');
 });
