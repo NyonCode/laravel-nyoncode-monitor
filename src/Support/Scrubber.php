@@ -15,11 +15,15 @@ final class Scrubber
         '~(\w+://)[^\s/@]+@~' => '$1',
         '~(https?://[^\s?#"\']+)[?#][^\s"\']*~i' => '$1?[hidden]',
         '~\b(Bearer|Basic)\s+[\w.+/=-]+~i' => '$1 [hidden]',
-        '~\b(password|passwd|secret|token|api[_-]?key|authorization)(["\']?\s*(?:=>|[=:])\s*["\']?)[^\s"\',;&]+~i' => '$1$2[hidden]',
+        '~([\w-]*(?:password|passwd|secret|token|api[_-]?key|authorization)[\w-]*)(["\']?\s*(?:=>|[=:])\s*|\s+(?=["\']))(?:"[^"]*"|\'[^\']*\'|[^\s"\',;&]+)~i' => '$1$2[hidden]',
         '~\b(gh[a-z]_|github_pat_|nyon_sk_|nyon_mon_|whsec_|sk_live_|sk_test_)\w+~' => '$1[hidden]',
         // values quoted by a unique-key violation: MySQL, then PostgreSQL
         '~(Duplicate entry )\'.*?\'( for key)~s' => '$1[hidden]$2',
         '~(Key \([^)]*\)=)\(.*?\)( (?:already exists|is not present|is still referenced))~s' => '$1([hidden])$2',
+        // other values databases quote in errors, including a part of the statement
+        '~(Failing row contains )\(.*\)~s' => '$1([hidden])',
+        '~((?:invalid input (?:syntax|value) for [^:]+|Incorrect [\w ]+ value|Truncated incorrect [\w ]+ value): )(?:"[^"]*"|\'.*?\'(?= for column|$|\s*\())~s' => '$1[hidden]',
+        '~(to use near )\'.*\'( at line)~s' => '$1[hidden]$2',
         '~[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}~i' => '[e-mail]',
     ];
 

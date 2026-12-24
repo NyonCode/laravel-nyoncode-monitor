@@ -62,7 +62,7 @@ class Monitor
         try {
             $result = $callback();
         } catch (Throwable $exception) {
-            $this->signal($check, 'fail', $run, self::since($start), $exception->getMessage());
+            $this->signal($check, 'fail', $run, self::since($start), ExceptionRecord::message($exception));
 
             throw $exception;
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace NyonCode\Monitor;
 
 use NyonCode\Monitor\Jobs\QueueProbe;
+use NyonCode\Monitor\Support\ExceptionRecord;
 use NyonCode\Monitor\Support\Settings;
 use Throwable;
 
@@ -51,7 +52,7 @@ class QueueWatcher
             try {
                 dispatch(new QueueProbe($key, time()))->onConnection($connection)->onQueue($queue);
             } catch (Throwable $exception) {
-                $this->monitor->fail($key, 'The job could not be queued: '.$exception->getMessage());
+                $this->monitor->fail($key, 'The job could not be queued: '.ExceptionRecord::message($exception));
             }
         }
     }

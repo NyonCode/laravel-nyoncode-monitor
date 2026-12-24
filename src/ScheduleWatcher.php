@@ -14,6 +14,8 @@ use Illuminate\Console\Events\ScheduledTaskStarting;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Str;
+use NyonCode\Monitor\Support\ExceptionRecord;
+use NyonCode\Monitor\Support\Scrubber;
 use NyonCode\Monitor\Support\Settings;
 use WeakMap;
 
@@ -82,7 +84,7 @@ class ScheduleWatcher
 
     private function failed(ScheduledTaskFailed $event): void
     {
-        $this->report($event->task, 'fail', Monitor::isFailedTask($event->exception) ? '' : $event->exception->getMessage(), $event->task->exitCode);
+        $this->report($event->task, 'fail', Monitor::isFailedTask($event->exception) ? '' : ExceptionRecord::message($event->exception), $event->task->exitCode);
     }
 
     private function backgroundFinished(ScheduledBackgroundTaskFinished $event): void
@@ -195,7 +197,8 @@ class ScheduleWatcher
         $summary = $task->description ?? $task->command ?? $task->getSummaryForDisplay();
         $summary = Event::normalizeCommand($summary);
 
-        return trim((string) preg_replace('~^php artisan ~', '', $summary));
+        // The arguments of a command can carry a password or an address.
+        return Scrubber::clean((string) preg_replace('~^php artisan ~', '', $summary), 1000);
     }
 
     /** Half of the interval, but between ten minutes and an hour. */

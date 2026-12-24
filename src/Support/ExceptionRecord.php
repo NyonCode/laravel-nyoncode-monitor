@@ -38,13 +38,25 @@ final class ExceptionRecord
         return mb_substr(explode("\0", $exception::class)[0], 0, 255);
     }
 
-    private static function message(Throwable $exception): string
+    /**
+     * The message without SQL bindings, also when another exception (a view,
+     * an application's own wrapper) has copied the text of a query exception.
+     */
+    public static function message(Throwable $exception): string
     {
-        if ($exception instanceof QueryException) {
-            return $exception->getPrevious()?->getMessage().' (SQL: '.$exception->getSql().')';
+        $message = $exception->getMessage();
+
+        for ($cause = $exception; $cause !== null; $cause = $cause->getPrevious()) {
+            if ($cause instanceof QueryException) {
+                $message = str_replace(
+                    $cause->getMessage(),
+                    $cause->getPrevious()?->getMessage().' (SQL: '.$cause->getSql().')',
+                    $message,
+                );
+            }
         }
 
-        return $exception->getMessage();
+        return $message;
     }
 
     /**
